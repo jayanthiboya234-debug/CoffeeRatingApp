@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Rating App</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>☕ Coffee Rating Application</h1>
+
+    <h2>Vote for Your Favourite Coffee</h2>
+
+    <div class="coffee-container">
+
+        {% for coffee in coffees %}
+
+        <div class="coffee-card">
+
+            {% if highest_votes > 0 and coffee[2] == highest_votes %}
+                <h2>🏆 Winner!</h2>
+            {% endif %}
+
+            <h3>☕ {{ coffee[1] }}</h3>
+
+            <p>Votes: {{ coffee[2] }}</p>
+
+            <form action="/vote/{{ coffee[0] }}" method="POST">
+                <button type="submit">Vote Now</button>
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
